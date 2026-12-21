@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Daily builder for yanyan-tv-sources: verifies real m3u8 + TS segments & Greater China IPTV."""
+"""Daily builder for yanyan-tv-sources:
+- VOD: probes full LunaTV list, blocks adult sources, verifies real m3u8 + TS segments, deduplicates mirrors, puts general cinema/drama sources first.
+- Live IPTV: aggregates multiple high-star Greater China playlists, probes EVERY stream for real reachability, drops all dead links, uses clean short group names.
+"""
 
 import concurrent.futures
 import json
@@ -13,16 +16,23 @@ import urllib.request
 REPO_SLUG = os.environ.get("REPO_SLUG", "jetsmarl/yanyan-tv-sources")
 BRANCH = os.environ.get("REPO_BRANCH", "main")
 USER_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36"
+
 SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
 
 LUNATV_FULL_URL = "https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/LunaTV-config.json"
-MYIPTV_IPV4_URL = "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"
-VBSKYCN_IPV4_URL = "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"
-IPTV_ORG_HK_URL = "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/hk.m3u"
-IPTV_ORG_TW_URL = "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tw.m3u"
-IPTV_ORG_MO_URL = "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/mo.m3u"
 
-# Strict family-safe filter for source name / api key
+LIVE_SOURCES = [
+    ("main", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),
+    ("main", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"),
+    ("main", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),
+    ("main", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"),
+    ("hk", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/hk.m3u"),
+    ("tw", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tw.m3u"),
+    ("mo", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/mo.m3u"),
+]
+
 BLOCKED_SITE_KEYWORDS = (
     "🔞", "成人", "伦理", "色情", "福利", "奶", "色逼", "色猫", "麻豆", "番号",
     "黑料", "杏吧", "玉兔", "jkun", "奥斯卡", "白嫖", "辣椒", "鲨鱼", "森林",
@@ -33,25 +43,23 @@ BLOCKED_SITE_KEYWORDS = (
     "aosika", "xiaojizy", "apilj", "短剧"
 )
 
-# Block adult / irrelevant categories inside VOD sites
 BLOCKED_CATEGORY_KEYWORDS = (
     "伦理", "福利", "里番", "色情", "成人", "写真", "理论", "午夜", "情色", "三级",
     "无码", "有码", "主播", "解说", "体育赛事", "足球", "篮球", "短剧", "爽文", "漫剧",
     "反转", "重生", "虐恋", "闪婚", "甜宠", "豪门", "穿越"
 )
 
-# Prefer Greater China + standard movie/TV categories
 GREATER_CHINA_KEYWORDS = (
     "电影", "动作", "喜剧", "爱情", "科幻", "恐怖", "剧情", "战争", "悬疑", "犯罪",
     "国产", "大陆", "内地", "香港", "港剧", "台湾", "台剧", "华语", "中国", "综艺", "动漫", "纪录", "记录"
 )
 
 M3U8_AD_RULES = [
-    {"name": "爱奇艺去广告", "hosts": ["ly166", "iqiyizy"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
-    {"name": "iKun去广告", "hosts": ["ikuncdn", "bfikun"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:5\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY", "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
-    {"name": "魔都去广告", "hosts": ["modujx", "moduzy"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
     {"name": "无尽去广告", "hosts": ["ppqrrs", "wujin"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
     {"name": "最大去广告", "hosts": ["zuidazym3u8", "zuida"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
+    {"name": "魔都去广告", "hosts": ["modujx", "moduzy"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
+    {"name": "爱奇艺去广告", "hosts": ["ly166", "iqiyizy"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
+    {"name": "iKun去广告", "hosts": ["ikuncdn", "bfikun"], "regex": ["#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:5\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY", "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"]},
 ]
 
 
@@ -68,7 +76,6 @@ def is_blocked_site(key: str, raw_name: str, api: str) -> bool:
 
 
 def verify_m3u8_and_ts(url: str) -> tuple[bool, int]:
-    """Verify m3u8 playlist (1-level variant allowed) AND first media segment returns 200/206 bytes."""
     t0 = time.monotonic()
     body, final_url = fetch_text(url, timeout=6, max_bytes=16384)
     if "#EXTM3U" not in body:
@@ -96,6 +103,13 @@ def verify_m3u8_and_ts(url: str) -> tuple[bool, int]:
     return False, 0
 
 
+def canonical_site_brand(name: str) -> str:
+    for b in ("最大", "无尽", "魔都", "爱奇艺", "樱花", "iKun", "360", "红牛", "虎牙", "茅台", "暴风", "非凡", "量子"):
+        if b.lower() in name.lower():
+            return b.lower()
+    return name.lower()
+
+
 def probe_vod_site(key: str, meta: dict):
     raw_name = str(meta.get("name") or key).strip()
     api = str(meta.get("api") or "").strip().rstrip("/")
@@ -112,18 +126,15 @@ def probe_vod_site(key: str, meta: dict):
         items = data.get("list") or []
         if len(items) < 3:
             return None
-        # Fetch class list for clean categories
         class_raw, _ = fetch_text(f"{api}{sep}ac=list", timeout=7)
         classes = json.loads(class_raw).get("class") or []
     except Exception:
         return None
 
-    # Double-check site content isn't adult-dominated
     sample_types = " ".join(str(it.get("type_name") or "") for it in items[:8])
     if any(b in sample_types for b in ("伦理", "色情", "无码", "有码", "AV", "福利")):
         return None
 
-    # Probe up to 3 latest items with real m3u8 + TS segment download
     ok_count = 0
     tested = 0
     times = []
@@ -154,7 +165,6 @@ def probe_vod_site(key: str, meta: dict):
         if tested >= 3:
             break
 
-    # Strict gate: at least 2/3 real playable videos with working TS bytes
     if tested == 0 or ok_count < 2:
         return None
 
@@ -173,12 +183,13 @@ def probe_vod_site(key: str, meta: dict):
             and not any(b in str(c.get("type_name")) for b in BLOCKED_CATEGORY_KEYWORDS)
         ][:14]
 
-    avg_ms = round(sum(times) / len(times))
-    # Prefer rich general drama/movie sites over pure anime/short-drama sites for default home
-    home_bonus = 0 if any(k in name for k in ("爱奇艺", "iKun", "无尽", "最大", "魔都资源", "樱花")) else 1
-    if "动漫" in name:
-        home_bonus = 2
+    # Put general movie/drama sites (with 电影/国产剧/香港剧/台湾剧) BEFORE anime-only sites
+    joined_cats = " ".join(clean_cats)
+    is_general = ("电影" in joined_cats or "动作片" in joined_cats) and ("国产剧" in joined_cats or "香港剧" in joined_cats or "台湾剧" in joined_cats)
+    is_anime_heavy = "动漫" in name or (not is_general and "动漫" in joined_cats)
+    home_rank = 0 if is_general else (2 if is_anime_heavy else 1)
 
+    avg_ms = round(sum(times) / len(times))
     site = {
         "key": re.sub(r"[^a-zA-Z0-9_]", "_", key),
         "name": name,
@@ -189,12 +200,12 @@ def probe_vod_site(key: str, meta: dict):
         "filterable": 1,
         "categories": clean_cats[:16],
     }
-    return (0 if pure_m3u8 else 1, -ok_count, home_bonus, avg_ms, site)
+    return (0 if pure_m3u8 else 1, -ok_count, home_rank, avg_ms, site)
 
 
-def build_vod_sites(max_sites: int = 10) -> list:
+def build_vod_sites(max_sites: int = 8) -> list:
     raw, _ = fetch_text(LUNATV_FULL_URL, timeout=15)
-    api_site = (json.loads(raw).get("api_site") or {})
+    api_site = json.loads(raw).get("api_site") or {}
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=14) as pool:
         futs = [pool.submit(probe_vod_site, k, v) for k, v in api_site.items()]
@@ -204,19 +215,19 @@ def build_vod_sites(max_sites: int = 10) -> list:
                 results.append(res)
 
     results.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
-    # Deduplicate by name
-    seen_names = set()
+    seen_brands = set()
     selected = []
-    for pure_flag, neg_ok, bonus, avg_ms, site in results:
-        if site["name"] in seen_names:
+    for pure_flag, neg_ok, home_rank, avg_ms, site in results:
+        brand = canonical_site_brand(site["name"])
+        if brand in seen_brands:
             continue
-        seen_names.add(site["name"])
-        print(f"  [keep] {site['name']} | pure={pure_flag==0} | ok={-neg_ok}/3 | {avg_ms}ms | {site['api']}")
+        seen_brands.add(brand)
+        print(f"  [vod] {site['name']} | pure={pure_flag==0} | rank={home_rank} | ok={-neg_ok}/3 | {avg_ms}ms")
         selected.append(site)
         if len(selected) >= max_sites:
             break
 
-    print(f"[info] probed {len(api_site)} VOD sources -> {len(results)} playable -> selected {len(selected)}")
+    print(f"[info] probed {len(api_site)} VOD sources -> {len(results)} playable -> kept {len(selected)} unique brands")
     return selected
 
 
@@ -242,56 +253,78 @@ def parse_m3u(text: str):
 
 def classify_channel(group: str, name: str, source_tag: str) -> str | None:
     text = f"{group} {name}"
-    if any(k in text for k in ("成人", "福利", "18+", "轮播电影", "购物", "测试")):
+    if any(k in text for k in ("成人", "福利", "18+", "轮播电影", "购物", "测试", "宣传", "导视")):
         return None
     if source_tag == "hk":
-        return "香港频道（备用/海外）"
+        return "香港频道"
     if source_tag == "tw":
-        return "台湾频道（备用/海外）"
+        return "台湾频道"
     if source_tag == "mo":
-        return "澳门频道（备用/海外）"
+        return "澳门频道"
     if re.search(r"CCTV|央视|CGTN|中国教育", name, re.IGNORECASE) or "央视" in group:
         return "央视频道"
     if "卫视" in name or "卫视" in group:
         return "各省卫视"
-    if any(k in text for k in ("翡翠", "明珠", "凤凰", "TVB", "ViuTV", "香港", "澳视", "澳门", "港澳")):
-        return "港澳台（直连优选）"
-    if any(k in text for k in ("台湾", "台视", "中视", "华视", "民视", "东森", "中天", "三立", "年代", "纬来", "公视")):
-        return "港澳台（直连优选）"
+    if any(k in text for k in ("翡翠", "明珠", "凤凰", "TVB", "ViuTV", "RTHK", "香港", "NOW新闻", "有线")):
+        return "香港频道"
+    if any(k in text for k in ("台湾", "台视", "中视", "华视", "民视", "东森", "中天", "三立", "年代", "纬来", "公视", "TVBS", "八大", "非凡")):
+        return "台湾频道"
+    if any(k in text for k in ("澳视", "澳门", "莲花", "澳亚")):
+        return "澳门频道"
     return None
 
 
+def probe_live_stream(entry: tuple[str, str, str, str]):
+    grp, name, logo, url = entry
+    # Skip non-HTTP or obviously broken relay URLs
+    if not url.startswith("http"):
+        return None
+    t0 = time.monotonic()
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=4, context=SSL_CTX) as resp:
+            if resp.status not in (200, 206, 302):
+                return None
+            chunk = resp.read(2048)
+            ms = round((time.monotonic() - t0) * 1000)
+            if b"#EXTM3U" in chunk:
+                text = chunk.decode("utf-8", errors="ignore")
+                # Prefer live playlists (reject single short VOD/loop if obviously tiny or error page)
+                if len(text) < 25 or "<html" in text.lower():
+                    return None
+                return (grp, name, logo, url, ms)
+            # Raw FLV / TS live stream
+            if len(chunk) >= 512 and not chunk.lstrip().startswith(b"<"):
+                return (grp, name, logo, url, ms)
+    except Exception:
+        return None
+    return None
+
+
+def clean_channel_name(name: str) -> str:
+    name = re.sub(r"\s*\[.*?\]|\s*\(.*?\)", "", name).strip()
+    name = name.replace('"', "").replace(",", " ").strip()
+    # Normalize CCTV-1 -> CCTV1
+    name = re.sub(r"^CCTV[-\s]+(\d+)", r"CCTV\1", name, flags=re.IGNORECASE)
+    return name
+
+
 def cctv_sort_key(item):
-    name = item[0]
-    m = re.search(r"CCTV[- ]?(\d+)", name, re.IGNORECASE)
+    name = item[1]
+    m = re.search(r"CCTV(\d+)", name, re.IGNORECASE)
     if m:
-        return (0, int(m.group(1)), name)
-    return (1, 999, name)
+        return (0, int(m.group(1)), item[4])
+    return (1, 999, item[1])
 
 
 def build_live_m3u() -> str:
-    buckets = {
-        "央视频道": [],
-        "各省卫视": [],
-        "港澳台（直连优选）": [],
-        "香港频道（备用/海外）": [],
-        "台湾频道（备用/海外）": [],
-        "澳门频道（备用/海外）": [],
-    }
+    candidates = []
     seen_urls = set()
 
-    # Prefer suxuang/myIPTV ipv4 first (higher live accuracy), then vbskycn & iptv-org
-    sources = [
-        ("main", MYIPTV_IPV4_URL),
-        ("main", VBSKYCN_IPV4_URL),
-        ("hk", IPTV_ORG_HK_URL),
-        ("tw", IPTV_ORG_TW_URL),
-        ("mo", IPTV_ORG_MO_URL),
-    ]
-
-    for tag, url in sources:
+    for tag, url in LIVE_SOURCES:
         try:
             text, _ = fetch_text(url, timeout=15)
+            added = 0
             for group, name, logo, stream_url in parse_m3u(text):
                 if stream_url in seen_urls:
                     continue
@@ -299,40 +332,62 @@ def build_live_m3u() -> str:
                 if not target:
                     continue
                 seen_urls.add(stream_url)
+                cname = clean_channel_name(name)
+                if not cname:
+                    continue
                 if not logo:
-                    logo = f"https://live.fanmingming.cn/tv/{name}.png"
-                buckets[target].append((name, logo, stream_url))
+                    logo = f"https://live.fanmingming.cn/tv/{urllib.parse.quote(cname)}.png"
+                candidates.append((target, cname, logo, stream_url))
+                added += 1
+            print(f"  [fetch] {tag} {url.split('/')[-1]} -> {added} candidates")
         except Exception as exc:
-            print(f"[warn] failed to fetch live source {tag}: {exc}")
+            print(f"[warn] failed to fetch live source {url}: {exc}")
 
-    # Put CCTV1..17 in natural order
-    buckets["央视频道"].sort(key=cctv_sort_key)
+    print(f"[info] probing {len(candidates)} live candidates concurrently...")
+    alive = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=36) as pool:
+        for res in pool.map(probe_live_stream, candidates):
+            if res:
+                alive.append(res)
 
-    limits = {
-        "央视频道": 140,
-        "各省卫视": 140,
-        "港澳台（直连优选）": 80,
-        "香港频道（备用/海外）": 40,
-        "台湾频道（备用/海外）": 50,
-        "澳门频道（备用/海外）": 20,
-    }
+    print(f"[info] {len(alive)}/{len(candidates)} live streams verified ALIVE")
+
+    # Group, keep up to 2 fastest backup URLs per channel name
+    group_order = ["央视频道", "各省卫视", "香港频道", "台湾频道", "澳门频道"]
+    buckets: dict[str, dict[str, list]] = {g: {} for g in group_order}
+    for grp, cname, logo, stream_url, ms in alive:
+        buckets[grp].setdefault(cname, []).append((grp, cname, logo, stream_url, ms))
 
     lines = ['#EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"']
     total = 0
-    for grp, items in buckets.items():
-        for name, logo, stream_url in items[: limits[grp]]:
-            safe_name = name.replace('"', "").replace(",", " ")
-            lines.append(f'#EXTINF:-1 tvg-name="{safe_name}" tvg-logo="{logo}" group-title="{grp}",{safe_name}')
+    for grp in group_order:
+        chan_map = buckets[grp]
+        items_flat = []
+        for cname, variants in chan_map.items():
+            variants.sort(key=lambda x: x[4])
+            # Keep up to 2 fastest verified streams per channel for instant failover
+            items_flat.extend(variants[:2])
+        if grp == "央视频道":
+            items_flat.sort(key=cctv_sort_key)
+        else:
+            items_flat.sort(key=lambda x: (x[1], x[4]))
+        grp_count = 0
+        for _, cname, logo, stream_url, _ in items_flat:
+            lines.append(f'#EXTINF:-1 tvg-name="{cname}" tvg-logo="{logo}" group-title="{grp}",{cname}')
             lines.append(stream_url)
+            grp_count += 1
             total += 1
+        print(f"  [live] {grp}: {grp_count} verified streams ({len(chan_map)} unique channels)")
 
-    print(f"[info] built live.m3u with {total} channels across {len(buckets)} Greater China groups")
+    print(f"[info] wrote live.m3u with {total} 100%-verified streams")
     return "\n".join(lines) + "\n"
 
 
 def build_config(sites: list) -> dict:
-    fastly_live = f"https://fastly.jsdelivr.net/gh/{REPO_SLUG}@{BRANCH}/live.m3u"
-    gcore_live = f"https://gcore.jsdelivr.net/gh/{REPO_SLUG}@{BRANCH}/live.m3u"
+    # Note: workflow can override LIVE_BASE_REF to commit SHA for instant CDN freshness
+    ref = os.environ.get("LIVE_REF", BRANCH)
+    fastly_live = f"https://fastly.jsdelivr.net/gh/{REPO_SLUG}@{ref}/live.m3u"
+    gcore_live = f"https://gcore.jsdelivr.net/gh/{REPO_SLUG}@{ref}/live.m3u"
     raw_live = f"https://raw.githubusercontent.com/{REPO_SLUG}/{BRANCH}/live.m3u"
 
     return {
@@ -341,7 +396,7 @@ def build_config(sites: list) -> dict:
         "sites": sites,
         "lives": [
             {
-                "name": "大中华区直播（Fastly直连）",
+                "name": "恩言电视（Fastly）",
                 "type": 0,
                 "url": fastly_live,
                 "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
@@ -349,7 +404,7 @@ def build_config(sites: list) -> dict:
                 "playerType": 2,
             },
             {
-                "name": "大中华区直播（Gcore备用）",
+                "name": "恩言电视（Gcore）",
                 "type": 0,
                 "url": gcore_live,
                 "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
@@ -357,7 +412,7 @@ def build_config(sites: list) -> dict:
                 "playerType": 2,
             },
             {
-                "name": "大中华区直播（GitHub直连）",
+                "name": "恩言电视（GitHub）",
                 "type": 0,
                 "url": raw_live,
                 "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
@@ -375,7 +430,7 @@ def build_config(sites: list) -> dict:
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    sites = build_vod_sites(max_sites=10)
+    sites = build_vod_sites(max_sites=8)
     if not sites:
         raise SystemExit("No verified playable VOD sources found; keeping previous files.")
 
