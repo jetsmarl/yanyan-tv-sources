@@ -3,33 +3,6 @@
   "wallpaper": "",
   "sites": [
     {
-      "key": "ikunzy_com",
-      "name": "iKun资源",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "电影",
-        "综艺",
-        "动漫",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "悬疑片",
-        "犯罪片",
-        "记录片",
-        "国产剧",
-        "香港剧",
-        "台湾剧"
-      ]
-    },
-    {
       "key": "wujinzy_me",
       "name": "无尽资源",
       "type": 1,
@@ -111,33 +84,6 @@
       ]
     },
     {
-      "key": "iqiyizyapi_com",
-      "name": "爱奇艺",
-      "type": 1,
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产动漫",
-        "日韩动漫",
-        "欧美动漫",
-        "港台动漫",
-        "动漫电影",
-        "电影",
-        "综艺",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "悬疑片",
-        "犯罪片"
-      ]
-    },
-    {
       "key": "www_hongniuzy_com",
       "name": "红牛资源",
       "type": 1,
@@ -162,6 +108,33 @@
         "动漫电影",
         "中国动漫",
         "日本动漫"
+      ]
+    },
+    {
+      "key": "iqiyizyapi_com",
+      "name": "爱奇艺",
+      "type": 1,
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "categories": [
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "动漫电影",
+        "电影",
+        "综艺",
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "悬疑片",
+        "犯罪片"
       ]
     },
     {
@@ -216,6 +189,33 @@
         "战争片",
         "悬疑片",
         "犯罪片"
+      ]
+    },
+    {
+      "key": "ikunzy_com",
+      "name": "iKun资源",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "categories": [
+        "电影",
+        "综艺",
+        "动漫",
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "悬疑片",
+        "犯罪片",
+        "记录片",
+        "国产剧",
+        "香港剧",
+        "台湾剧"
       ]
     }
   ],
