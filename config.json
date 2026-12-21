@@ -3,64 +3,6 @@
   "wallpaper": "",
   "sites": [
     {
-      "key": "yhzy_cc",
-      "name": "樱花资源",
-      "type": 1,
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "犯罪片",
-        "战争片",
-        "恐怖片",
-        "大陆综艺",
-        "港台综艺",
-        "纪录片",
-        "国产动漫",
-        "日本动漫",
-        "欧美动漫",
-        "日韩综艺"
-      ]
-    },
-    {
-      "key": "iqiyizyapi_com",
-      "name": "爱奇艺",
-      "type": 1,
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "悬疑片",
-        "犯罪片",
-        "战争片",
-        "恐怖片",
-        "惊悚片",
-        "大陆综艺",
-        "港台综艺",
-        "记录片",
-        "国产动漫",
-        "日韩动漫"
-      ]
-    },
-    {
       "key": "ffzyapi_com",
       "name": "非凡资源",
       "type": 1,
@@ -79,159 +21,15 @@
         "剧情片",
         "战争片",
         "恐怖片",
-        "悬疑片",
-        "犯罪片",
+        "记录片",
         "大陆综艺",
         "港台综艺",
-        "纪录片",
-        "国产动漫",
-        "日韩动漫",
-        "欧美剧"
-      ]
-    },
-    {
-      "key": "cj_lzcaiji_com",
-      "name": "量子资源",
-      "type": 1,
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "战争片",
-        "恐怖片",
-        "悬疑片",
-        "犯罪片",
-        "大陆综艺",
-        "港台综艺",
-        "纪录片",
-        "国产动漫",
-        "日韩动漫",
-        "欧美剧"
-      ]
-    },
-    {
-      "key": "bfzy_tv",
-      "name": "暴风资源",
-      "type": 1,
-      "api": "https://bfzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "战争片",
-        "恐怖片",
-        "悬疑片",
-        "犯罪片",
-        "大陆综艺",
-        "港台综艺",
-        "纪录片",
-        "国产动漫",
-        "日韩动漫",
-        "欧美剧"
-      ]
-    },
-    {
-      "key": "dyttzyapi_com",
-      "name": "电影天堂",
-      "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "战争片",
-        "恐怖片",
-        "悬疑片",
-        "犯罪片",
-        "大陆综艺",
-        "港台综艺",
-        "纪录片",
-        "国产动漫",
-        "日韩动漫",
-        "欧美剧"
-      ]
-    },
-    {
-      "key": "360zy_com",
-      "name": "360 资源",
-      "type": 1,
-      "api": "https://360zyzz.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "悬疑片",
-        "犯罪片",
-        "战争片",
-        "恐怖片",
-        "惊悚片",
-        "动画片",
-        "大陆综艺",
-        "港台综艺",
-        "纪录片",
-        "国产动漫"
-      ]
-    },
-    {
-      "key": "zuida_xyz",
-      "name": "最大资源",
-      "type": 1,
-      "api": "https://api.zuidapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产剧",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "剧情片",
-        "战争片",
-        "恐怖片",
-        "动画片",
-        "大陆综艺",
-        "港台综艺",
-        "纪录片",
-        "国产动漫",
-        "日韩动漫",
-        "欧美动漫",
         "日韩综艺",
-        "欧美剧",
-        "日剧"
+        "国产动漫",
+        "日韩动漫",
+        "韩国剧",
+        "日本剧",
+        "欧美剧"
       ]
     },
     {
@@ -264,32 +62,35 @@
       ]
     },
     {
-      "key": "www_hongniuzy_com",
-      "name": "红牛资源",
+      "key": "360zy_com",
+      "name": "360 资源",
       "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "api": "https://360zyzz.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "categories": [
         "国产剧",
+        "香港剧",
         "台湾剧",
         "动作片",
         "喜剧片",
         "爱情片",
         "科幻片",
         "剧情片",
+        "悬疑片",
+        "犯罪片",
         "战争片",
         "恐怖片",
+        "惊悚片",
+        "动画片",
         "大陆综艺",
         "港台综艺",
         "纪录片",
-        "中国动漫",
-        "日本动漫",
-        "欧美动漫",
+        "国产动漫",
+        "日韩动漫",
         "日韩综艺",
-        "欧美剧",
-        "日剧"
+        "欧美剧"
       ]
     }
   ],
@@ -338,53 +139,24 @@
   ],
   "rules": [
     {
+      "name": "非凡去广告",
+      "hosts": [
+        "vip.ffzy",
+        "hd.ffzy",
+        "super.ffzy"
+      ],
+      "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.666667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.400000,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+      ]
+    },
+    {
       "name": "无尽去广告",
       "hosts": [
         "ppqrrs",
         "wujin"
       ],
       "regex": [
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
-      ]
-    },
-    {
-      "name": "最大去广告",
-      "hosts": [
-        "zuidazym3u8",
-        "zuida"
-      ],
-      "regex": [
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
-      ]
-    },
-    {
-      "name": "魔都去广告",
-      "hosts": [
-        "modujx",
-        "moduzy"
-      ],
-      "regex": [
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
-      ]
-    },
-    {
-      "name": "爱奇艺去广告",
-      "hosts": [
-        "ly166",
-        "iqiyizy"
-      ],
-      "regex": [
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
-      ]
-    },
-    {
-      "name": "iKun去广告",
-      "hosts": [
-        "ikuncdn",
-        "bfikun"
-      ],
-      "regex": [
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:5\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
       ]
     }
