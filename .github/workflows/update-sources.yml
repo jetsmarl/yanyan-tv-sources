@@ -21,10 +21,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build config.json and live.m3u
+      - name: Build live.m3u only (preserve CN-5G-verified VOD sites)
         env:
           REPO_SLUG: ${{ github.repository }}
           REPO_BRANCH: main
+          KEEP_VOD_FROM_CONFIG: "1"
         run: python3 scripts/build_sources.py
 
       - name: Commit updated sources

@@ -433,7 +433,12 @@ def build_config(sites: list) -> dict:
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    sites = build_vod_sites(max_sites=8)
+    cfg_path = os.path.join(root, "config.json")
+    if os.environ.get("KEEP_VOD_FROM_CONFIG") == "1" and os.path.exists(cfg_path):
+        sites = json.load(open(cfg_path, encoding="utf-8")).get("sites") or []
+        print(f"[info] keeping {len(sites)} China-5G-verified VOD sites from config.json")
+    else:
+        sites = build_vod_sites(max_sites=8)
     if not sites:
         raise SystemExit("No verified playable VOD sources found; keeping previous files.")
 
