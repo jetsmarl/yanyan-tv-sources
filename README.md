@@ -7,6 +7,6 @@
 - **自动更新**：每日凌晨 04:00（北京时间）通过 GitHub Actions 自动探活清洗并推送
 
 ## 大陆直连订阅地址（多路容灾）
-1. Fastly 节点：`https://fastly.jsdelivr.net/gh/jetsmarl-droid/yanyan-tv-sources@main/config.json`
-2. Gcore 节点：`https://gcore.jsdelivr.net/gh/jetsmarl-droid/yanyan-tv-sources@main/config.json`
-3. GitHub Raw：`https://raw.githubusercontent.com/jetsmarl-droid/yanyan-tv-sources/main/config.json`
+1. Fastly 节点：`https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/config.json`
+2. Gcore 节点：`https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/config.json`
+3. GitHub Raw：`https://raw.githubusercontent.com/jetsmarl/yanyan-tv-sources/main/config.json`

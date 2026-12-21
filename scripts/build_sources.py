@@ -9,7 +9,7 @@ import time
 import urllib.error
 import urllib.request
 
-REPO_SLUG = os.environ.get("REPO_SLUG", "jetsmarl-droid/yanyan-tv-sources")
+REPO_SLUG = os.environ.get("REPO_SLUG", "jetsmarl/yanyan-tv-sources")
 BRANCH = os.environ.get("REPO_BRANCH", "main")
 USER_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36"
 

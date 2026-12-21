@@ -277,7 +277,7 @@
     {
       "name": "大中华区直播（Fastly直连）",
       "type": 0,
-      "url": "https://fastly.jsdelivr.net/gh/jetsmarl-droid/yanyan-tv-sources@main/live.m3u",
+      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
@@ -285,7 +285,7 @@
     {
       "name": "大中华区直播（Gcore备用）",
       "type": 0,
-      "url": "https://gcore.jsdelivr.net/gh/jetsmarl-droid/yanyan-tv-sources@main/live.m3u",
+      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
@@ -293,7 +293,7 @@
     {
       "name": "大中华区直播（GitHub直连）",
       "type": 0,
-      "url": "https://raw.githubusercontent.com/jetsmarl-droid/yanyan-tv-sources/main/live.m3u",
+      "url": "https://raw.githubusercontent.com/jetsmarl/yanyan-tv-sources/main/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
