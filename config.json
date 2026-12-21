@@ -98,7 +98,7 @@
     {
       "name": "恩言电视（Fastly）",
       "type": 0,
-      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@85444cf/live.m3u",
+      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@50de2b6/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
@@ -106,7 +106,7 @@
     {
       "name": "恩言电视（Gcore）",
       "type": 0,
-      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@85444cf/live.m3u",
+      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@50de2b6/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
