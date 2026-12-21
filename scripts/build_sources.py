@@ -49,6 +49,16 @@ BLOCKED_CATEGORY_KEYWORDS = (
     "反转", "重生", "虐恋", "闪婚", "甜宠", "豪门", "穿越"
 )
 
+EMPTY_PARENT_NAMES = {"电影", "电影片", "电视剧", "连续剧", "综艺", "综艺片", "动漫", "动漫片", "资讯", "公告", "短剧", "爽文短剧", "漫剧"}
+
+PRIORITY_CAT_ORDER = [
+    "国产剧", "香港剧", "台湾剧", "大陆剧", "内地剧", "港台剧",
+    "动作片", "喜剧片", "爱情片", "科幻片", "剧情片", "悬疑片", "犯罪片", "战争片", "恐怖片", "惊悚片", "动画片",
+    "大陆综艺", "港台综艺", "纪录片", "记录片",
+    "国产动漫", "中国动漫", "日韩动漫", "日本动漫", "欧美动漫",
+    "日韩综艺", "欧美剧", "韩国剧", "日本剧", "日剧", "韩剧", "海外剧",
+]
+
 GREATER_CHINA_KEYWORDS = (
     "电影", "动作", "喜剧", "爱情", "科幻", "恐怖", "剧情", "战争", "悬疑", "犯罪",
     "国产", "大陆", "内地", "香港", "港剧", "台湾", "台剧", "华语", "中国", "综艺", "动漫", "纪录", "记录"
@@ -168,26 +178,19 @@ def probe_vod_site(key: str, meta: dict):
     if tested == 0 or ok_count < 2:
         return None
 
+    parent_ids = {int(c.get("type_pid", 0)) for c in classes if int(c.get("type_pid", 0)) != 0}
     clean_cats = []
     for c in classes:
+        tid = int(c.get("type_id", -1))
         cname = str(c.get("type_name") or "").strip()
-        if not cname or any(b in cname for b in BLOCKED_CATEGORY_KEYWORDS):
+        if not cname or tid in parent_ids or cname in EMPTY_PARENT_NAMES or any(b in cname for b in BLOCKED_CATEGORY_KEYWORDS):
             continue
-        if any(g in cname for g in GREATER_CHINA_KEYWORDS):
-            clean_cats.append(cname)
-    if not clean_cats:
-        clean_cats = [
-            str(c.get("type_name") or "").strip()
-            for c in classes
-            if str(c.get("type_name") or "").strip()
-            and not any(b in str(c.get("type_name")) for b in BLOCKED_CATEGORY_KEYWORDS)
-        ][:14]
+        clean_cats.append(cname)
+    clean_cats = sorted(set(clean_cats), key=lambda n: (PRIORITY_CAT_ORDER.index(n) if n in PRIORITY_CAT_ORDER else 999, n))[:18]
 
-    # Put general movie/drama sites (with 电影/国产剧/香港剧/台湾剧) BEFORE anime-only sites
-    joined_cats = " ".join(clean_cats)
-    is_general = ("电影" in joined_cats or "动作片" in joined_cats) and ("国产剧" in joined_cats or "香港剧" in joined_cats or "台湾剧" in joined_cats)
-    is_anime_heavy = "动漫" in name or (not is_general and "动漫" in joined_cats)
-    home_rank = 0 if is_general else (2 if is_anime_heavy else 1)
+    # Score how full the home feed stays after category filtering
+    kept_home = sum(1 for it in items if str(it.get("type_name") or "").strip() in clean_cats)
+    home_rank = 0 if kept_home >= 14 else (1 if kept_home >= 8 else 2)
 
     avg_ms = round(sum(times) / len(times))
     site = {
@@ -198,9 +201,9 @@ def probe_vod_site(key: str, meta: dict):
         "searchable": 1,
         "quickSearch": 1,
         "filterable": 1,
-        "categories": clean_cats[:16],
+        "categories": clean_cats,
     }
-    return (0 if pure_m3u8 else 1, -ok_count, home_rank, avg_ms, site)
+    return (0 if pure_m3u8 else 1, -ok_count, home_rank, -kept_home, avg_ms, site)
 
 
 def build_vod_sites(max_sites: int = 8) -> list:
@@ -214,15 +217,15 @@ def build_vod_sites(max_sites: int = 8) -> list:
             if res:
                 results.append(res)
 
-    results.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    results.sort(key=lambda x: (x[0], x[1], x[2], x[3], x[4]))
     seen_brands = set()
     selected = []
-    for pure_flag, neg_ok, home_rank, avg_ms, site in results:
+    for pure_flag, neg_ok, home_rank, neg_kept, avg_ms, site in results:
         brand = canonical_site_brand(site["name"])
         if brand in seen_brands:
             continue
         seen_brands.add(brand)
-        print(f"  [vod] {site['name']} | pure={pure_flag==0} | rank={home_rank} | ok={-neg_ok}/3 | {avg_ms}ms")
+        print(f"  [vod] {site['name']} | pure={pure_flag==0} | home={-neg_kept}/20 | ok={-neg_ok}/3 | {avg_ms}ms")
         selected.append(site)
         if len(selected) >= max_sites:
             break
