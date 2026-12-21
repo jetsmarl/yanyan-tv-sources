@@ -3,60 +3,6 @@
   "wallpaper": "",
   "sites": [
     {
-      "key": "iqiyizyapi_com",
-      "name": "爱奇艺",
-      "type": 1,
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产动漫",
-        "日韩动漫",
-        "欧美动漫",
-        "港台动漫",
-        "动漫电影",
-        "电影",
-        "综艺",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "悬疑片",
-        "犯罪片"
-      ]
-    },
-    {
-      "key": "caiji_moduapi_cc",
-      "name": "魔都动漫",
-      "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "国产动漫",
-        "日韩动漫",
-        "欧美动漫",
-        "港台动漫",
-        "动漫电影",
-        "电影",
-        "综艺",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "悬疑片",
-        "犯罪片"
-      ]
-    },
-    {
       "key": "ikunzy_com",
       "name": "iKun资源",
       "type": 1,
@@ -81,33 +27,6 @@
         "国产剧",
         "香港剧",
         "台湾剧"
-      ]
-    },
-    {
-      "key": "yhzy_cc",
-      "name": "樱花资源",
-      "type": 1,
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "categories": [
-        "电影",
-        "综艺",
-        "动漫",
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "国产剧",
-        "香港剧",
-        "台湾剧",
-        "犯罪片",
-        "纪录片",
-        "动画电影"
       ]
     },
     {
@@ -165,10 +84,10 @@
       ]
     },
     {
-      "key": "360zy_com",
-      "name": "360 资源",
+      "key": "yhzy_cc",
+      "name": "樱花资源",
       "type": 1,
-      "api": "https://360zyzz.com/api.php/provide/vod",
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -185,10 +104,37 @@
         "战争片",
         "国产剧",
         "香港剧",
-        "悬疑片",
+        "台湾剧",
         "犯罪片",
         "纪录片",
-        "台湾剧"
+        "动画电影"
+      ]
+    },
+    {
+      "key": "iqiyizyapi_com",
+      "name": "爱奇艺",
+      "type": 1,
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "categories": [
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "动漫电影",
+        "电影",
+        "综艺",
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "悬疑片",
+        "犯罪片"
       ]
     },
     {
@@ -217,13 +163,67 @@
         "中国动漫",
         "日本动漫"
       ]
+    },
+    {
+      "key": "360zy_com",
+      "name": "360 资源",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "categories": [
+        "电影",
+        "综艺",
+        "动漫",
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "国产剧",
+        "香港剧",
+        "悬疑片",
+        "犯罪片",
+        "纪录片",
+        "台湾剧"
+      ]
+    },
+    {
+      "key": "caiji_moduapi_cc",
+      "name": "魔都动漫",
+      "type": 1,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "categories": [
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "动漫电影",
+        "电影",
+        "综艺",
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "悬疑片",
+        "犯罪片"
+      ]
     }
   ],
   "lives": [
     {
       "name": "恩言电视（Fastly）",
       "type": 0,
-      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/live.m3u",
+      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@85444cf/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
@@ -231,7 +231,7 @@
     {
       "name": "恩言电视（Gcore）",
       "type": 0,
-      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/live.m3u",
+      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@85444cf/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
