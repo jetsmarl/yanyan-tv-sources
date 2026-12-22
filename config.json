@@ -98,7 +98,7 @@
     {
       "name": "恩言电视（Fastly）",
       "type": 0,
-      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@50de2b6/live.m3u",
+      "url": "https://fastly.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
@@ -106,7 +106,7 @@
     {
       "name": "恩言电视（Gcore）",
       "type": 0,
-      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@50de2b6/live.m3u",
+      "url": "https://gcore.jsdelivr.net/gh/jetsmarl/yanyan-tv-sources@main/live.m3u",
       "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
       "logo": "https://live.fanmingming.cn/tv/{name}.png",
       "playerType": 2
@@ -139,24 +139,53 @@
   ],
   "rules": [
     {
-      "name": "非凡去广告",
-      "hosts": [
-        "vip.ffzy",
-        "hd.ffzy",
-        "super.ffzy"
-      ],
-      "regex": [
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.666667,[\\s\\S]*?#EXT-X-DISCONTINUITY",
-        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.400000,[\\s\\S]*?#EXT-X-DISCONTINUITY"
-      ]
-    },
-    {
       "name": "无尽去广告",
       "hosts": [
         "ppqrrs",
         "wujin"
       ],
       "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+      ]
+    },
+    {
+      "name": "最大去广告",
+      "hosts": [
+        "zuidazym3u8",
+        "zuida"
+      ],
+      "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+      ]
+    },
+    {
+      "name": "魔都去广告",
+      "hosts": [
+        "modujx",
+        "moduzy"
+      ],
+      "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+      ]
+    },
+    {
+      "name": "爱奇艺去广告",
+      "hosts": [
+        "ly166",
+        "iqiyizy"
+      ],
+      "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+      ]
+    },
+    {
+      "name": "iKun去广告",
+      "hosts": [
+        "ikuncdn",
+        "bfikun"
+      ],
+      "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:5\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY",
         "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:6\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
       ]
     }
